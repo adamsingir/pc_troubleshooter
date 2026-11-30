@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechFix Pro — AI Computer Technical Support &amp; Step-by-Step Troubleshooter</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand sidebar-brand">
+        <div class="brand-icon" aria-hidden="true">🛠️</div>
+        <div>
+          <div class="brand-name">TechFix <span>Pro</span></div>
+          <div class="brand-tagline">AI KNOWLEDGE BASE</div>
+        </div>
+      </div>
+
+      <div class="panel-box category-panel">
+        <h3>Browse by Category</h3>
+        <div class="category-list" id="categoryList"></div>
+      </div>
+
+      <div class="panel-box chat-box">
+        <div class="chat-box-head">
+          <h3>🤖 Ask TechFix Assistant</h3>
+          <button type="button" class="link-btn" id="clearChatBtn">Clear</button>
+        </div>
+        <div class="chat-feed" id="chatFeed">
+          <div class="chat-msg bot">
+            <strong>TechFix AI:</strong> Hi! Describe any computer symptom (e.g., <em>"My C drive is full"</em>, <em>"My screen froze"</em>, <em>"Blue screen error"</em>) and I will show possible solutions. Choose the one that fits; if it doesn't work, try another.
+          </div>
+        </div>
+        <form class="chat-form" id="chatForm">
+          <input type="text" id="chatInput" placeholder="Ask any computer question..." required />
+          <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+        </form>
+      </div>
+
+      <div class="panel-box shortcut-card">
+        <h3>⌨️ Emergency Rescue Shortcuts</h3>
+        <ul class="shortcut-list">
+          <li><code>Win + Ctrl + Shift + B</code><span>Reset frozen graphics driver</span></li>
+          <li><code>Ctrl + Shift + Esc</code><span>Open Task Manager directly</span></li>
+          <li><code>Win + R → temp</code><span>Open temporary files folder</span></li>
+          <li><code>Win + I</code><span>Open Windows Settings</span></li>
+          <li><code>Win + X</code><span>Open Admin Power Menu</span></li>
+          <li><code>Hold Power 30s</code><span>Hard reset locked motherboard</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="os-switcher" role="group" aria-label="Operating System Preference">
+          <span>Your OS:</span>
+          <button type="button" class="os-btn active" data-os="windows">🪟 Windows 10/11</button>
+          <button type="button" class="os-btn" data-os="mac">🍎 macOS</button>
+          <button type="button" class="os-btn" data-os="linux">🐧 Linux</button>
+        </div>
+
+        <div class="top-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="openWizardBtn">🧭 Interactive Symptom Wizard</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="themeToggle" title="Toggle Dark/Light Mode">☀️/🌙</button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <span class="hero-badge">⚡ TECHFIX SUPPORT CENTER</span>
+            <h1>What needs fixing?</h1>
+            <p>Pick a problem below, or search for the issue you are experiencing.</p>
+          </div>
+
+          <form class="hero-search" id="heroSearchForm">
+            <input
+              type="search"
+              id="heroSearchInput"
+              placeholder="Quick search for a computer problem..."
+              aria-label="Search computer problems"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary" aria-label="Search">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                <path d="m16 16 4.5 4.5"></path>
+              </svg>
+            </button>
+          </form>
+
+          <div class="quick-chips" id="quickChips">
+            <span class="chip-label">Common problems:</span>
+            <button type="button" class="chip" data-issue="ISS-001">💾 My storage is full</button>
+            <button type="button" class="chip" data-issue="ISS-002">🧊 My laptop is freezing</button>
+            <button type="button" class="chip" data-issue="ISS-003">🟦 Blue Screen (BSOD)</button>
+            <button type="button" class="chip" data-issue="ISS-004">🚀 PC is very slow / 100% Disk</button>
+            <button type="button" class="chip" data-issue="ISS-005">📶 Wi-Fi connected, no internet</button>
+            <button type="button" class="chip" data-issue="ISS-006">🔥 Laptop overheating / loud fan</button>
+            <button type="button" class="chip" data-issue="ISS-007">⚡ Won't turn on / Black screen</button>
+            <button type="button" class="chip" data-issue="ISS-008">🔊 No sound / audio</button>
+            <button type="button" class="chip" data-issue="ISS-013">🔗 Bluetooth won't connect</button>
+            <button type="button" class="chip" data-issue="ISS-014">📷 Camera not working</button>
+          </div>
+        </div>
+      </section>
+
+      <main class="main-layout">
+        <section class="content-area" aria-label="Troubleshooting guide results">
+          <div class="catalog-head">
+            <div>
+              <h2 id="catalogTitle" aria-live="polite">All Computer Troubleshooting Guides</h2>
+              <p id="catalogSub">Click any issue card to compare possible solutions for that problem</p>
+            </div>
+          </div>
+          <div class="guides-grid" id="guidesGrid" aria-label="Troubleshooting guides"></div>
+
+          <article class="active-guide-card" id="activeGuideCard"></article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Interactive Symptom Decision-Tree Wizard Modal -->
+  <div class="modal-backdrop" id="wizardModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🧭 Interactive Computer Diagnostic Wizard</h3>
+        <button type="button" class="close-btn" id="closeWizardBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="wizard-question" id="wizardQuestion">What is the main symptom your computer is experiencing?</p>
+        <div class="wizard-options" id="wizardOptions"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost btn-sm" id="restartWizardBtn">↺ Start Over</button>
+        <button type="button" class="btn btn-outline btn-sm" id="closeWizardFootBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/kb.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
